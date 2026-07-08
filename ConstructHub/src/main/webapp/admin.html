@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Live App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-box { max-width: 360px; margin: 0 auto; }
+        .login-box input { width:100%; padding:12px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc; }
+        .dashboard-content { display: none; width: 100%; }
+    </style>
+</head>
+<body class="fullscreen-bg">
+
+    <div id="loginSection" class="main-card login-box">
+        <h2 class="brand-tag">RAM TRADERS</h2>
+        <h1 class="page-title">🔐 मालक लॉगिन</h1>
+        <div class="orange-line"></div>
+        <input type="text" id="adminUser" placeholder="युझरनेम (admin)">
+        <input type="password" id="adminPass" placeholder="पासवर्ड (root)">
+        <button class="btn-block" onclick="checkLogin()">लॉगिन करा ➔</button>
+        <p id="errMail" style="color: red; font-size: 13px; margin-top: 10px; font-weight:600;"></p>
+    </div>
+
+    <div id="dashboardSection" class="admin-container dashboard-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+            <h2 style="margin: 0; color: #ff5500; font-family: 'Montserrat'; font-weight:800;">🏗️ मुख्य ऑर्डर यादी (Live System)</h2>
+            <span style="background: #ee5500; color:white; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:bold;">🔄 ५ सेकंदाने ऑटो-रिफ्रेश चालू</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ग्राहक नाव</th>
+                        <th>मोबाईल</th>
+                        <th>साहित्य (सिमेंट | वाळू | खडी)</th>
+                        <th>डिलिव्हरी पत्ता</th>
+                        <th>पेमेंट पद्धत</th>
+                        <th>Transaction ID (UTR)</th>
+                        <th>स्टेटस</th>
+                    </tr>
+                </thead>
+                <tbody id="dbOrderTableBody">
+                    <tr><td colspan="8" style="text-align: center; color: #999;">डेटा लोड होत आहे...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            var user = document.getElementById("adminUser").value;
+            var pass = document.getElementById("adminPass").value;
+            if(user === "admin" && pass === "root") {
+                document.getElementById("loginSection").style.display = "none";
+                document.getElementById("dashboardSection").style.display = "block";
+                loadDatabaseOrders();
+                setInterval(loadDatabaseOrders, 5000); // ५ सेकंदाचे ऑटोमेशन
+            } else {
+                document.getElementById("errMail").innerText = "❌ चुकीचे क्रेडेंशियल्स!";
+            }
+        }
+
+        function loadDatabaseOrders() {
+            fetch('./FetchOrdersServlet')
+            .then(response => response.json())
+            .then(data => {
+                var tbody = document.getElementById("dbOrderTableBody");
+                tbody.innerHTML = "";
+                if(data.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='8' style='text-align:center;'>अजून कोणतीही ऑर्डर नाही.</td></tr>";
+                    return;
+                }
+                data.forEach(order => {
+                    var badge = (order.payment === 'COD') ? 
+                        `<span class="status-pending">⏳ COD (Pending)</span>` : 
+                        `<span class="status-paid">✅ Paid (Online)</span>`;
+
+                    var row = `<tr>
+                        <td><b>#${order.id}</b></td>
+                        <td><b>${order.name}</b></td>
+                        <td>${order.phone}</td>
+                        <td>🧱 ${order.cement} Bags | ⏳ ${order.sand} Brass | 🪨 ${order.aggregate} Brass</td>
+                        <td>${order.address}</td>
+                        <td>💳 ${order.payment}</td>
+                        <td style="color:#ff5500; font-weight:bold;">${order.transactionId ? order.transactionId : 'N/A'}</td>
+                        <td>${badge}</td>
+                    </tr>`;
+                    tbody.innerHTML += row;
+                });
+            }).catch(err => console.error('Error:', err));
+        }
+    </script>
+</body>
+</html>

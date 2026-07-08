@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ऑर्डर यशस्वी - Ram Traders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f1f5f9; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .card { max-width: 450px; width: 100%; background: #fff; padding: 35px 25px; border-radius: 24px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.06); }
+        .party-emoji { font-size: 50px; }
+        h1 { color: #16a34a; font-size: 28px; margin-top: 15px; font-weight: 700; }
+        p { color: #475569; margin-top: 10px; font-size: 15px; line-height: 1.6; }
+        
+        .road { width: 100%; height: 4px; background: #cbd5e1; margin: 40px 0; position: relative; border-radius: 2px; }
+        .truck { font-size: 35px; position: absolute; top: -45px; left: -50px; animation: moveTruck 4s infinite linear; }
+        
+        .btn-call-driver { display: flex; align-items: center; justify-content: center; gap: 10px; background: #10b981; color: white; text-decoration: none; padding: 14px 20px; font-weight: bold; border-radius: 12px; margin-top: 20px; font-size: 16px; box-shadow: 0 5px 15px rgba(16,185,129,0.3); }
+        .btn-call-driver:hover { background: #059669; }
+
+        .btn-home { display: inline-block; background: #1e293b; color: #fff; text-decoration: none; padding: 14px 28px; font-weight: bold; border-radius: 12px; margin-top: 12px; width: 100%; font-size: 14px; }
+
+        @keyframes moveTruck {
+            0% { left: -50px; transform: scaleX(1); }
+            45% { left: calc(100% - 10px); transform: scaleX(1); }
+            50% { left: calc(100% - 10px); transform: scaleX(-1); }
+            95% { left: -50px; transform: scaleX(-1); }
+            100% { left: -50px; transform: scaleX(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="party-emoji">🎉</div>
+    <h1>ऑर्डर यशस्वी झाली!</h1>
+    <p>राम ट्रेडर्स (शिंगणापूर) मध्ये तुमची ऑर्डर यशस्वीरित्या नोंदवली गेली आहे. पेमेंट खात्री करून घेऊन माल पाठवला जाईल.</p>
+
+    <div class="road">
+        <div class="truck">🚛</div>
+    </div>
+
+    <!-- 📞 राम ट्रेडर्सचा अधिकृत नंबर थेट कॉन्फिगर केला -->
+    <a href="tel:9552790739" class="btn-call-driver">📞 राम ट्रेडर्सशी संपर्क साधा</a>
+
+    <a href="index.html" class="btn-home">मुख्य पानावर जा</a>
+</div>
+
+</body>
+</html>

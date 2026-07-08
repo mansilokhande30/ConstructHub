@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Construct Hub</title>
+    <!-- गुगल फॉन्ट्स -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* सर्व काही स्क्रीनच्या सेंटरला आणण्यासाठी मॅजिक सीएसएस */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* सुंदर डार्क थिम आणि बॅकग्राउंड कन्स्ट्रक्शन इमेज ओव्हरले */
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center; /* हॉरिझॉन्टल सेंटर */
+            align-items: center;     /* व्हर्टिकल सेंटर */
+            overflow: hidden;
+        }
+
+        /* मुख्य पांढरा प्रिमियम बॉक्स */
+        .main-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 24px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            /* टॉप केसरी बॉर्डर */
+            border-top: 6px solid #ff5500;
+            border-left: 1px solid rgba(0,0,0,0.03);
+            border-right: 1px solid rgba(0,0,0,0.03);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* भाषेचा बॉक्स जो टॉपला उजव्या कोपऱ्यात राहिल */
+        .top-lang-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .top-lang-box button {
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .top-lang-box button:hover {
+            color: #ff5500;
+        }
+
+        /* लोगो आणि टायटल्स */
+        .logo-container {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .brand-tag {
+            font-family: 'Montserrat', sans-serif;
+            color: #ff5500;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            color: #222222;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .orange-line {
+            height: 4px;
+            width: 60px;
+            background: linear-gradient(to right, #ff5500, #ff9933);
+            margin: 0 auto 25px auto;
+            border-radius: 2px;
+        }
+
+        /* कडक ऑरेंज बटण */
+        .btn-block {
+            background: linear-gradient(135deg, #ff5500, #cc3300);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 85, 0, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .btn-block:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 85, 0, 0.5);
+        }
+
+        .footer-credit {
+            font-size: 11px;
+            color: #999;
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- भाषेचा बॉक्स -->
+    <div class="top-lang-box">
+        <span>🌐</span>
+        <button onclick="goToOrder('mr')">मराठी</button>
+        <span style="color:#ddd;">|</span>
+        <button onclick="goToOrder('hi')">हिंदी</button>
+        <span style="color:#ddd;">|</span>
+        <button onclick="goToOrder('en')">English</button>
+    </div>
+
+    <!-- मुख्य सेंटर कार्ड -->
+    <div class="main-card">
+        
+        <!-- इथे आपण डायरेक्ट इमोजी टेक्स्ट वापरला आहे जेणेकरून इमेज तुटणार नाही -->
+        <div class="logo-container">🏗️</div>
+        
+        <h2 class="brand-tag">RAM TRADERS</h2>
+        
+        <h1 class="page-title">Construct Hub</h1>
+        
+        <p class="tagline">बांधकाम क्षेत्रातील आपला विश्वासू सोबती!</p>
+        
+        <div class="orange-line"></div>
+        
+        <button class="btn-block" onclick="goToOrder('mr')">ऑर्डर करण्यासाठी पुढे जा ➔</button>
+        
+        <p class="footer-credit">© 2026 Ram Traders. All Rights Reserved.</p>
+    </div>
+
+    <script>
+        function goToOrder(lang) {
+            // जर तुझे ऑर्डरचे पान index.html असेल तर इथे index.html?lang= कर
+            window.location.href = "index.html?lang=" + lang;
+        }
+    </script>
+</body>
+</html>

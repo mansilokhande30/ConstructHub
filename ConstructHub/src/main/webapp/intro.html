@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Construct Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* डार्क आणि प्रिमियम ग्रेडियंट बॅकग्राउंड */
+            background: radial-gradient(circle at center, #2c3e50, #0f172a);
+            height: 100vh; width: 100vw;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; color: #fff;
+        }
+
+        .intro-container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* 🏗️ क्रेन/इमोजी ॲनिमेशन */
+        .icon-loader {
+            font-size: 70px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse-gear 2s infinite ease-in-out;
+        }
+
+        /* 👑 मुख्य ॲपचे नाव */
+        .app-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ff5500, #ffa100);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        /* 🏬 दुकानाचे नाव */
+        .shop-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #cbd5e1;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 1s;
+        }
+
+        /* ⏳ लोडिंग बार */
+        .loader-bar {
+            width: 150px; height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 30px auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loader-progress {
+            width: 0%; height: 100%;
+            background: linear-gradient(to right, #ff5500, #ffa100);
+            position: absolute; top: 0; left: 0;
+            border-radius: 10px;
+            animation: loadProgress 3.5s linear forwards;
+        }
+
+        /* 🎬 सर्व ॲनिमेशन्स */
+        @keyframes pulse-gear {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(10deg); }
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes loadProgress {
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-container">
+        <!-- १. ॲनिमेटेड आयकॉन -->
+        <div class="icon-loader">🏗️</div>
+        
+        <!-- २. ॲप्लिकेशनचे नाव -->
+        <h1 class="app-name">Construct Hub</h1>
+        
+        <!-- ३. दुकानाचे नाव -->
+        <div class="shop-name">BY RAM TRADERS</div>
+        
+        <!-- ४. लोडिंग बार -->
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <script>
+        // बरोबर ४ सेकंदांनी हे पेज तुझ्या वेलकम पेजवर जाईल
+        // इथे "welcome.html" ऐवजी तुझ्या वेलकम पेजच्या फाईलचे नाव लिही (उदा. जर ते 'index.html' असेल तर तिथे index.html लिही)
+        setTimeout(function() {
+            window.location.href = "welcome.html"; 
+        }, 4000); 
+    </script>
+</body>
+</html>

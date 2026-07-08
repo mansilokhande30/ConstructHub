@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment & Invoice - Ram Traders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f1f5f9; padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 480px; width: 100%; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 6px solid #ff5500; }
+        .bill-amount { background: #ecfdf5; color: #065f46; font-size: 22px; font-weight: bold; padding: 12px; border-radius: 10px; margin: 15px 0; border: 1px solid #a7f3d0; text-align: center; }
+        #qr-code { width: 200px; height: 200px; margin: 15px auto; border: 4px solid #ff5500; padding: 5px; border-radius: 12px; display: block; }
+        
+        .btn-upi-app { background: linear-gradient(135deg, #4f46e5, #3730a3); color: white; border: none; padding: 14px; border-radius: 10px; width: 100%; font-weight: 600; cursor: pointer; font-size: 15px; margin: 10px 0; box-shadow: 0 4px 12px rgba(79,70,229,0.3); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        
+        .box-style { background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: left; margin-top: 15px; }
+        input[type="number"], input[type="file"] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 6px; font-size: 15px; background: white; }
+        
+        .btn-invoice { background: #0284c7; color: white; border: none; padding: 12px; border-radius: 10px; width: 100%; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        .btn-complete { background: #ff5500; color: #fff; border: none; padding: 16px; font-size: 16px; font-weight: bold; border-radius: 12px; width: 100%; cursor: pointer; margin-top: 20px; text-transform: uppercase; }
+        
+        .floating-call { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 12px 20px; border-radius: 30px; font-weight: bold; text-decoration: none; box-shadow: 0 5px 15px rgba(16,185,129,0.4); display: flex; align-items: center; gap: 8px; font-size: 14px; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<!-- मो. ९५५२७९०७३९ थेट कॉल करण्यासाठी सिस्टीम जोडली -->
+<a href="tel:9552790739" class="floating-call">📞 ड्रायव्हर/कॉल बॅक संपर्क</a>
+
+<div class="container">
+    <h2 style="text-align:center; color:#222;">🔒 SECURE PAYMENT</h2>
+    
+    <div class="bill-amount" id="display-amount">एकूण रक्कम: ₹0</div>
+
+    <!-- खऱ्या आयडीवर ऑटोमॅटिकली मॅप झालेला क्युआर -->
+    <img id="qr-code" src="" alt="UPI QR Code">
+    
+    <button class="btn-upi-app" onclick="openUpiApp()">📱 Pay via GPay / PhonePe / Paytm</button>
+
+    <div class="box-style" style="background: #f0fdfa; border-color: #99f6e4;">
+        <span style="font-weight:600; color:#0f766e;">📋 तुमची डिजिटल पावती (Invoice):</span>
+        <button class="btn-invoice" onclick="downloadPDF()">📄 डाउनलोड करा (PDF Bill)</button>
+    </div>
+
+    <div class="box-style">
+        <label style="font-weight:600; color:#334155;">👉 पेमेंट केल्यावर १२ अंकी UTR नंबर टाका:</label>
+        <input type="number" id="utr-number" placeholder="उदा. 612345678901">
+    </div>
+
+    <div class="box-style">
+        <label style="font-weight:600; color:#334155;">📸 पेमेंटचा स्क्रीनशॉट अपलोड करा:</label>
+        <input type="file" id="screenshot-file" accept="image/*">
+    </div>
+
+    <button class="btn-complete" onclick="completeOrder()">🔒 ऑर्डर पूर्ण करा</button>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const bill = urlParams.get('bill') || '0';
+    document.getElementById('display-amount').innerText = "एकूण भरायची रक्कम: ₹" + bill;
+
+    // 🎯 Screenshot 2026-07-03 205948.png आणि Screenshot 2026-07-03 205956.jpg मधील ओरिजिनल डेटा
+    const myUpiId = "gpay-12202451217@okbizaxis"; 
+    const myWhatsAppNumber = "919552790739"; 
+    const businessName = "Ram Traders";
+
+    const upiLink = `upi://pay?pa=${myUpiId}&pn=${encodeURIComponent(businessName)}&am=${bill}&cu=INR`;
+    document.getElementById('qr-code').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+
+    function openUpiApp() {
+        window.location.href = upiLink;
+    }
+
+    function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // बिल बुक डिझाईननुसार हेडर (शिंगणापूर, कोल्हापूर पत्त्यासह)
+        doc.setFont("Helvetica", "bold");
+        doc.setFontSize(22);
+        doc.setTextColor(255, 85, 0);
+        doc.text("RAM TRADERS", 20, 25);
+
+        doc.setFontSize(10);
+        doc.setTextColor(100, 100, 100);
+        doc.setFont("Helvetica", "normal");
+        doc.text("Batukesheshwar Colony, Main Road, Shinganapur, Kolhapur - 416010", 20, 32);
+        doc.text("Mo: 7028020367, 9552790739", 20, 38);
+        doc.text("Date: " + new Date().toLocaleDateString(), 20, 44);
+        doc.text("-------------------------------------------------------------------------", 20, 50);
+
+        doc.setFont("Helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(50, 50, 50);
+        doc.text("Material Order Report:", 20, 60);
+        doc.setFont("Helvetica", "normal");
+        doc.text(`- Cement Brand: ${decodeURIComponent(urlParams.get('cType')) || 'None'} (${urlParams.get('cQty')} Bags)`, 20, 70);
+        doc.text(`- Sand Type: ${decodeURIComponent(urlParams.get('sType')) || 'None'} (${urlParams.get('sQty')} Brass)`, 20, 80);
+        doc.text(`- Delivery Location: ${decodeURIComponent(urlParams.get('loc'))}`, 20, 90);
+        doc.text(`- Delivery Time Slot: ${decodeURIComponent(urlParams.get('slot'))}`, 20, 100);
+        
+        doc.text("-------------------------------------------------------------------------", 20, 115);
+        doc.setFont("Helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text(`TOTAL NET AMOUNT: Rs. ${bill}/-`, 20, 125);
+        doc.save("Ram_Traders_Official_Bill.pdf");
+    }
+
+    function completeOrder() {
+        const utr = document.getElementById('utr-number').value;
+        if(utr.length !== 12) {
+            alert("कृपया पेमेंट पूर्ण करून अचूक १२ अंकी UTR नंबर टाका!");
+            return;
+        }
+
+        const cType = decodeURIComponent(urlParams.get('cType'));
+        const cQty = urlParams.get('cQty');
+        const sType = decodeURIComponent(urlParams.get('sType'));
+        const sQty = urlParams.get('sQty');
+        const loc = decodeURIComponent(urlParams.get('loc'));
+        const slot = decodeURIComponent(urlParams.get('slot'));
+
+        const message = `*🧾 RAM TRADERS - DIGITAL INVOICE*%0A` +
+                        `• *पत्ता:* शिंगणापूर, कोल्हापूर%0A` +
+                        `----------------------------------------%0A` +
+                        `• *सिमेंट ब्रँड:* ${cType}%0A` +
+                        `• *प्रमाण:* ${cQty} गोण्या%0A` +
+                        `• *वाळू प्रकार:* ${sType}%0A` +
+                        `• *प्रमाण:* ${sQty} ब्रास%0A` +
+                        `• *डिलिव्हरी पत्ता:* ${loc}%0A` +
+                        `• *वेळ स्लॉट:* ${slot}%0A` +
+                        `----------------------------------------%0A` +
+                        `💰 *एकूण भरलेली रक्कम:* ₹${bill}/-%0A` +
+                        `🆔 *UTR नंबर:* ${utr}%0A` +
+                        `----------------------------------------%0A` +
+                        `✅ _पेमेंट आणि स्क्रीनशॉट व्हेरीफिकेशन प्रलंबित आहे._`;
+
+        window.open(`https://wa.me/${myWhatsAppNumber}?text=${message}`, '_blank');
+        window.location.href = "success.html";
+    }
+</script>
+</body>
+</html>

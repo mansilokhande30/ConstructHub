@@ -1,0 +1,459 @@
+/* ==========================================
+   १. ग्लोबल सेटिंग्ज आणि व्हेरिएबल्स
+   ========================================== */
+:root {
+    --primary: #ff5500;       /* ब्रँड कन्स्ट्रक्शन ऑरेंज */
+    --primary-dark: #cc3300;
+    --secondary: #222222;     /* डार्क राखाडी */
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    --white: #ffffff;
+    --text-main: #333333;
+    --success: #2e7d32;       /* Paid स्टेटस */
+    --pending: #e65100;       /* Pending स्टेटस */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    background-color: #f4f6f9;
+}
+
+/* सर्व फुलस्क्रीन पाशर्वभूमीसाठी (Welcome, Payment, Success) */
+.fullscreen-bg {
+    background: linear-gradient(var(--bg-overlay), rgba(0, 0, 0, 0.85)), 
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+}
+
+/* ==========================================
+   २. मुख्य कार्ड डिझाईन (Main Center Box)
+   ========================================== */
+.main-card {
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: 24px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-top: 6px solid var(--primary);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.brand-tag {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--secondary);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.orange-line {
+    height: 4px;
+    width: 60px;
+    background: linear-gradient(to right, var(--primary), #ff9933);
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+/* ==========================================
+   ३. प्रिमियम बटन्स (Buttons)
+   ========================================== */
+.btn-block {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 85, 0, 0.3);
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-block:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 85, 0, 0.5);
+}
+
+/* ==========================================
+   ४. फॉर्म एलिमेंट्स (Order Form)
+   ========================================== */
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.form-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--secondary);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    background: #fffcf9;
+}
+
+/* ==========================================
+   ५. क्यूआर कोड आणि पेमेंट ऑप्शन्स
+   ========================================== */
+.qr-box {
+    background: #fdfaf6;
+    border: 2px dashed var(--primary);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.qr-code-img {
+    width: 180px;
+    height: 180px;
+    margin: 10px auto;
+    display: block;
+    border: 4px solid var(--white);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.pay-method-option {
+    border: 1.5px solid #eeeeee;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: #fafafa;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.pay-method-option input[type="radio"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+}
+
+/* ==========================================
+   ६. ॲडमिन डॅशबोर्ड टेबल
+   ========================================== */
+.admin-container {
+    background: var(--white);
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px;
+    border-radius: 20px;
+    border-top: 6px solid var(--primary);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #eeeeee;
+    padding: 14px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--secondary);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+tr:nth-child(even) { background-color: #f9f9f9; }
+tr:hover { background-color: #fffcf9; }
+
+.status-paid { background: #e8f5e9; color: var(--success); padding: 5px 10px; border-radius: 20px; font-weight: bold; }
+.status-pending { background: #fff3e0; color: var(--pending); padding: 5px 10px; border-radius: 20px; font-weight: bold; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}/* ==========================================
+   १. ग्लोबल सेटिंग्ज आणि व्हेरिएबल्स
+   ========================================== */
+:root {
+    --primary: #ff5500;       /* ब्रँड कन्स्ट्रक्शन ऑरेंज */
+    --primary-dark: #cc3300;
+    --secondary: #222222;     /* डार्क राखाडी */
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    --white: #ffffff;
+    --text-main: #333333;
+    --success: #2e7d32;       /* Paid स्टेटस */
+    --pending: #e65100;       /* Pending स्टेटस */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    background-color: #f4f6f9;
+}
+
+/* सर्व फुलस्क्रीन पाशर्वभूमीसाठी (Welcome, Payment, Success) */
+.fullscreen-bg {
+    background: linear-gradient(var(--bg-overlay), rgba(0, 0, 0, 0.85)), 
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+}
+
+/* ==========================================
+   २. मुख्य कार्ड डिझाईन (Main Center Box)
+   ========================================== */
+.main-card {
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: 24px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-top: 6px solid var(--primary);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.brand-tag {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--secondary);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.orange-line {
+    height: 4px;
+    width: 60px;
+    background: linear-gradient(to right, var(--primary), #ff9933);
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+/* ==========================================
+   ३. प्रिमियम बटन्स (Buttons)
+   ========================================== */
+.btn-block {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 85, 0, 0.3);
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-block:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 85, 0, 0.5);
+}
+
+/* ==========================================
+   ४. फॉर्म एलिमेंट्स (Order Form)
+   ========================================== */
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.form-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--secondary);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    background: #fffcf9;
+}
+
+/* ==========================================
+   ५. क्यूआर कोड आणि पेमेंट ऑप्शन्स
+   ========================================== */
+.qr-box {
+    background: #fdfaf6;
+    border: 2px dashed var(--primary);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.qr-code-img {
+    width: 180px;
+    height: 180px;
+    margin: 10px auto;
+    display: block;
+    border: 4px solid var(--white);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.pay-method-option {
+    border: 1.5px solid #eeeeee;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: #fafafa;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.pay-method-option input[type="radio"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+}
+
+/* ==========================================
+   ६. ॲडमिन डॅशबोर्ड टेबल
+   ========================================== */
+.admin-container {
+    background: var(--white);
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px;
+    border-radius: 20px;
+    border-top: 6px solid var(--primary);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #eeeeee;
+    padding: 14px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--secondary);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+tr:nth-child(even) { background-color: #f9f9f9; }
+tr:hover { background-color: #fffcf9; }
+
+.status-paid { background: #e8f5e9; color: var(--success); padding: 5px 10px; border-radius: 20px; font-weight: bold; }
+.status-pending { background: #fff3e0; color: var(--pending); padding: 5px 10px; border-radius: 20px; font-weight: bold; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}

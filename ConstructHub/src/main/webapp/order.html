@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>राम ट्रेडर्स - ऑर्डर फॉर्म</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f1f5f9; padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 550px; width: 100%; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 6px solid #ff5500; }
+        .logo-title { text-align: center; margin-bottom: 20px; }
+        .logo-title h2 { color: #ff5500; font-family: 'Montserrat'; font-size: 14px; letter-spacing: 2px; }
+        .logo-title h1 { color: #222; font-family: 'Montserrat'; font-size: 26px; }
+        .logo-title p { font-size: 12px; color: #64748b; margin-top: 5px; }
+        
+        .item-card { background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #e2e8f0; }
+        .item-title { font-weight: 600; color: #334155; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-badge { background: #ffede5; color: #ff5500; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+        
+        select, input { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 5px; font-size: 14px; outline: none; }
+        select:focus, input:focus { border-color: #ff5500; }
+        
+        .price-tag { color: #16a34a; font-weight: 600; font-size: 14px; margin-top: 5px; display: block; }
+        .total-box { background: #fef3c7; padding: 15px; border-radius: 12px; font-weight: bold; font-size: 18px; color: #b45309; text-align: center; margin-top: 20px; border: 1px dashed #f59e0b; }
+        .btn-pay { background: linear-gradient(135deg, #ff5500, #cc3300); color: #fff; border: none; padding: 16px; font-size: 16px; font-weight: bold; border-radius: 12px; width: 100%; cursor: pointer; margin-top: 20px; box-shadow: 0 5px 15px rgba(255,85,0,0.3); text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-title">
+        <h2>RAM TRADERS</h2>
+        <h1>साहित्य आणि प्रमाण</h1>
+        <p>बटुकेश्वर कॉलनी, मेन रोड, शिंगणापूर, कोल्हापूर</p>
+    </div>
+
+    <!-- 🧱 सिमेंट -->
+    <div class="item-card">
+        <div class="item-title"><span>🧱 सिमेंट (Cement)</span> <span class="brand-badge">प्रति गोणी</span></div>
+        <select id="cement-type" onchange="calculateTotal()">
+            <option value="निवडलेली नाही" data-price="0">निवडा</option>
+            <option value="अल्ट्राटेक सिमेंट" data-price="430">अल्ट्राटेक सिमेंट - ₹430</option>
+            <option value="एसीसी सिमेंट" data-price="410">एसीसी सिमेंट - ₹410</option>
+            <option value="अंबुजा सिमेंट" data-price="420">अंबुजा सिमेंट - ₹420</option>
+        </select>
+        <input type="number" id="cement-qty" placeholder="गोण्यांची संख्या टाका" min="0" value="0" oninput="calculateTotal()">
+        <span class="price-tag" id="cement-total">किंमत: ₹0</span>
+    </div>
+
+    <!-- ⏳ वाळू आणि क्रश सँड -->
+    <div class="item-card">
+        <div class="item-title"><span>⏳ वाळू व क्रश सँड (Sand)</span> <span class="brand-badge" style="background:#e0f2fe; color:#0284c7;">प्रति ब्रास</span></div>
+        <select id="sand-type" onchange="calculateTotal()">
+            <option value="निवडलेली नाही" data-price="0">निवडा</option>
+            <option value="नदीची वाळू (River Sand)" data-price="6000">नदीची वाळू - ₹6000</option>
+            <option value="क्रश सँड (M-Sand)" data-price="4000">क्रश सँड - ₹4000</option>
+        </select>
+        <input type="number" id="sand-qty" placeholder="ब्रास प्रमाण टाका" min="0" value="0" oninput="calculateTotal()">
+        <span class="price-tag" id="sand-total">किंमत: ₹0</span>
+    </div>
+
+    <!-- 🪨 खडी (नवीन प्रॉडक्ट) -->
+    <div class="item-card">
+        <div class="item-title"><span>🪨 खडी (Crushed Stone)</span> <span class="brand-badge" style="background:#f1f5f9; color:#475569;">प्रति ब्रास</span></div>
+        <select id="stone-type" onchange="calculateTotal()">
+            <option value="निवडलेली नाही" data-price="0">निवडा</option>
+            <option value="खडी २० एमएम (20mm)" data-price="3500">खडी २० एमएम - ₹3500</option>
+            <option value="खडी १० एमएम (10mm)" data-price="3200">खडी १० एमएम - ₹3200</option>
+        </select>
+        <input type="number" id="stone-qty" placeholder="ब्रास प्रमाण टाका" min="0" value="0" oninput="calculateTotal()">
+        <span class="price-tag" id="stone-total">किंमत: ₹0</span>
+    </div>
+
+    <!-- 🏗️ स्टील / लोखंड (नवीन प्रॉडक्ट) -->
+    <div class="item-card">
+        <div class="item-title"><span>🏗️ स्टील / लोखंड (Steel)</span> <span class="brand-badge" style="background:#fee2e2; color:#dc2626;">प्रति टन / किलो</span></div>
+        <select id="steel-type" onchange="calculateTotal()">
+            <option value="निवडलेली नाही" data-price="0">निवडा</option>
+            <option value="१२ एमएम स्टील (12mm)" data-price="65000">१२ एमएम स्टील - ₹65,000/टन</option>
+            <option value="१० एमएम स्टील (10mm)" data-price="66000">१० एमएम स्टील - ₹66,000/टन</option>
+            <option value="८ एमएम स्टील (8mm)" data-price="68000">८ एमएम स्टील - ₹68,000/टन</option>
+        </select>
+        <input type="number" id="steel-qty" placeholder="टन मध्ये वजन टाका (उदा. 0.5 किंवा 1)" min="0" value="0" step="0.01" oninput="calculateTotal()">
+        <span class="price-tag" id="steel-total">किंमत: ₹0</span>
+    </div>
+
+    <!-- 🧱 चिरा (नवीन प्रॉडक्ट) -->
+    <div class="item-card">
+        <div class="item-title"><span>🧱 चिरा / विटा (Laterite Stone)</span> <span class="brand-badge" style="background:#fef3c7; color:#d97706;">प्रति नग</span></div>
+        <select id="chira-type" onchange="calculateTotal()">
+            <option value="निवडलेली नाही" data-price="0">निवडा</option>
+            <option value="लाल चिरा दगड (पक्का)" data-price="35">लाल चिरा दगड - ₹35/नग</option>
+        </select>
+        <input type="number" id="chira-qty" placeholder="नगांची संख्या टाका" min="0" value="0" oninput="calculateTotal()">
+        <span class="price-tag" id="chira-total">किंमत: ₹0</span>
+    </div>
+
+    <!-- गाडी भाडं -->
+    <div class="item-card">
+        <div class="item-title">🚛 डिलिव्हरीचे ठिकाण (गाडी भाडे)</div>
+        <select id="delivery-location" onchange="calculateTotal()">
+            <option value="लोकल परिसर (शिंगणापूर)" data-charge="500">लोकल परिसर (५ किमी पर्यंत) - ₹500</option>
+            <option value="कोल्हापूर शहर परिसर" data-charge="1000">कोल्हापूर शहर परिसर - ₹1000</option>
+            <option value="दूरचे गाव/ठिकाण" data-charge="1500">दूरचे गाव/ठिकाण - ₹1500</option>
+        </select>
+        <span class="price-tag" id="delivery-total">गाडी भाडे: ₹500</span>
+    </div>
+
+    <!-- डिलिव्हरी वेळ -->
+    <div class="item-card">
+        <div class="item-title">🕒 डिलिव्हरी कधी हवी आहे?</div>
+        <select id="delivery-slot">
+            <option value="लवकरात लवकर (आजच)">लवकरात लवकर (आजच)</option>
+            <option value="उद्या सकाळी (९ ते १२)">उद्या सकाळी (९ ते १२)</option>
+            <option value="उद्या दुपारी/संध्याकाळी">उद्या दुपारी/संध्याकाळी</option>
+        </select>
+    </div>
+
+    <div class="total-box" id="grand-total">एकूण बिल (Total Bill): ₹0</div>
+
+    <button class="btn-pay" onclick="proceedToPayment()">पेमेंट करण्यासाठी पुढे जा ➔</button>
+</div>
+
+<script>
+    function calculateTotal() {
+        // सिमेंट
+        const cPrice = document.getElementById('cement-type').options[document.getElementById('cement-type').selectedIndex].getAttribute('data-price') || 0;
+        const cQty = document.getElementById('cement-qty').value || 0;
+        const cTotal = cPrice * cQty;
+        document.getElementById('cement-total').innerText = "किंमत: ₹" + cTotal;
+
+        // वाळू
+        const sPrice = document.getElementById('sand-type').options[document.getElementById('sand-type').selectedIndex].getAttribute('data-price') || 0;
+        const sQty = document.getElementById('sand-qty').value || 0;
+        const sTotal = sPrice * sQty;
+        document.getElementById('sand-total').innerText = "किंमत: ₹" + sTotal;
+
+        // खडी
+        const stPrice = document.getElementById('stone-type').options[document.getElementById('stone-type').selectedIndex].getAttribute('data-price') || 0;
+        const stQty = document.getElementById('stone-qty').value || 0;
+        const stTotal = stPrice * stQty;
+        document.getElementById('stone-total').innerText = "किंमत: ₹" + stTotal;
+
+        // स्टील
+        const slPrice = document.getElementById('steel-type').options[document.getElementById('steel-type').selectedIndex].getAttribute('data-price') || 0;
+        const slQty = document.getElementById('steel-qty').value || 0;
+        const slTotal = Math.round(slPrice * slQty);
+        document.getElementById('steel-total').innerText = "किंमत: ₹" + slTotal;
+
+        // चिरा
+        const chPrice = document.getElementById('chira-type').options[document.getElementById('chira-type').selectedIndex].getAttribute('data-price') || 0;
+        const chQty = document.getElementById('chira-qty').value || 0;
+        const chTotal = chPrice * chQty;
+        document.getElementById('chira-total').innerText = "किंमत: ₹" + chTotal;
+
+        // गाडीभाडे
+        const deliveryCharge = parseInt(document.getElementById('delivery-location').options[document.getElementById('delivery-location').selectedIndex].getAttribute('data-charge')) || 0;
+        document.getElementById('delivery-total').innerText = "गाडी भाडे: ₹" + deliveryCharge;
+
+        // एकूण बिल
+        const finalBill = cTotal + sTotal + stTotal + slTotal + chTotal + deliveryCharge;
+        document.getElementById('grand-total').innerText = "एकूण बिल (Total Bill): ₹" + finalBill;
+        return finalBill;
+    }
+
+    function proceedToPayment() {
+        const bill = calculateTotal();
+        if(bill <= 1500) { alert("कृपया आधी कोणतेही साहित्य किंवा प्रमाण निवडा!"); return; }
+
+        const cType = document.getElementById('cement-type').value + ` (${document.getElementById('cement-qty').value} Bags)`;
+        const sType = document.getElementById('sand-type').value + ` (${document.getElementById('sand-qty').value} Brass)`;
+        const stType = document.getElementById('stone-type').value + ` (${document.getElementById('stone-qty').value} Brass)`;
+        const slType = document.getElementById('steel-type').value + ` (${document.getElementById('steel-qty').value} Ton)`;
+        const chType = document.getElementById('chira-type').value + ` (${document.getElementById('chira-qty').value} Nos)`;
+        const location = document.getElementById('delivery-location').value;
+        const slot = document.getElementById('delivery-slot').value;
+
+        // सर्व डेटा पेमेंट पेजवर पाठवणे
+        window.location.href = `payment.html?bill=${bill}&c=${encodeURIComponent(cType)}&s=${encodeURIComponent(sType)}&st=${encodeURIComponent(stType)}&sl=${encodeURIComponent(slType)}&ch=${encodeURIComponent(chType)}&loc=${encodeURIComponent(location)}&slot=${encodeURIComponent(slot)}`;
+    }
+</script>
+</body>
+</html>
